@@ -58,7 +58,7 @@ jobs:
           .\dist\TeleCode.exe --help | Select-Object -First 5
 
       - name: Publish the GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           name: TeleCode ${{ github.event.inputs.tag || github.ref_name }}
