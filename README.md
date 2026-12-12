@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/saeedkohansal/TeleCode/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/saeedkohansal/TeleCode/ci.yml?style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/saeedkohansal/TeleCode/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/saeedkohansal/TeleCode/codeql.yml?style=flat-square&label=CodeQL" alt="CodeQL status"></a>
   <a href="https://github.com/saeedkohansal/TeleCode/releases/latest"><img src="https://img.shields.io/github/v/release/saeedkohansal/TeleCode?style=flat-square&color=0ea5e9&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/saeedkohansal/TeleCode?style=flat-square&color=22c55e" alt="MIT License"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D20.12-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20.12 or newer"></a>
