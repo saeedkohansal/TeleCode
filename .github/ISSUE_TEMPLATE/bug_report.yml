@@ -44,9 +44,10 @@ body:
       required: true
 
   - type: input
-    id: windows
+    id: os
     attributes:
-      label: Windows version
+      label: Operating system
+      description: Include the version and architecture.
       placeholder: "Windows 11 24H2 x64"
     validations:
       required: true

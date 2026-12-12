@@ -25,7 +25,8 @@
   <a href="#screenshots">Screenshots</a> •
   <a href="#commands">Commands</a> •
   <a href="#configuration">Configuration</a> •
-  <a href="docs/faq.md">FAQ</a>
+  <a href="docs/faq.md">FAQ</a> •
+  <a href="https://saeedkohansal.github.io/TeleCode/">Website</a>
 </p>
 
 ---
