@@ -56,7 +56,9 @@ test('assertSendable blocks secrets, runtime state and outside paths', () => {
   assert.throws(() => assertSendable(workspace, '.env.local'), /\.env/);
   assert.throws(() => assertSendable(workspace, '.state/transcript.jsonl'), /\.state/);
   assert.throws(() => assertSendable(workspace, '../outside.txt'), /outside/);
-  assert.throws(() => assertSendable(workspace, 'C:/Windows/win.ini'), /outside/);
+  if (process.platform === 'win32') {
+    assert.throws(() => assertSendable(workspace, 'C:/Windows/win.ini'), /outside/);
+  }
 });
 
 test('attachmentsFromMessage picks the largest photo and original filenames', () => {

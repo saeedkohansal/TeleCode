@@ -35,8 +35,9 @@ test('workspace override and pinned status id are persisted', async (t) => {
   t.after(() => fs.rm(stateDir, { recursive: true, force: true }));
 
   assert.equal(await state.readWorkspace(), null);
-  await state.saveWorkspace('D:\\work');
-  assert.equal(await state.readWorkspace(), 'D:\\work');
+  const workspacePath = process.platform === 'win32' ? 'D:\\work' : '/work';
+  await state.saveWorkspace(workspacePath);
+  assert.equal(await state.readWorkspace(), workspacePath);
   await state.clearWorkspace();
   assert.equal(await state.readWorkspace(), null);
 
