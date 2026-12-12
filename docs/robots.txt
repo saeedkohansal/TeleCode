@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saeedkohansal.github.io/TeleCode/sitemap.xml

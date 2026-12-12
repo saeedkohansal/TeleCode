@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/saeedkohansal/TeleCode/discussions
+    about: Ask for help, share a workflow or discuss an idea with the community.
+  - name: Documentation
+    url: https://github.com/saeedkohansal/TeleCode/tree/main/docs
+    about: Read the command, configuration, architecture, troubleshooting and FAQ guides.
+  - name: Report a security vulnerability
+    url: https://github.com/saeedkohansal/TeleCode/security/advisories/new
+    about: Report security issues privately. Never open a public issue for a vulnerability.

@@ -1,0 +1,53 @@
+{
+  "name": "telecode",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "TeleCode is a portable Telegram to OpenCode bridge for Windows. Control the OpenCode CLI from a private Telegram chat with live progress, persistent sessions, file transfer, model and thinking control, and a local dashboard.",
+  "author": {
+    "name": "Saeed Kohansal",
+    "url": "https://www.youtube.com/@gilgeekify"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/saeedkohansal/TeleCode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saeedkohansal/TeleCode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saeedkohansal/TeleCode/issues"
+  },
+  "keywords": [
+    "telegram",
+    "telegram-bot",
+    "telegram-bot-api",
+    "opencode",
+    "opencode-cli",
+    "ai-agent",
+    "ai-coding-agent",
+    "coding-agent",
+    "ai-coding-assistant",
+    "remote-development",
+    "developer-tools",
+    "automation",
+    "windows",
+    "portable",
+    "nodejs"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/standalone.js",
+    "bridge": "node src/bridge.js",
+    "doctor": "node scripts/doctor.js",
+    "stop": "node scripts/stop.js",
+    "icon:png": "node scripts/icon.js --png assets/TeleCode-logo.png 1024",
+    "build:exe": "node scripts/build-exe.js",
+    "test": "node --test test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "resedit": "^3.1.1"
+  }
+}

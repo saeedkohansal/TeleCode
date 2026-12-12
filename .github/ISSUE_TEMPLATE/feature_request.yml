@@ -1,0 +1,72 @@
+name: Feature request
+description: Suggest a focused improvement for TeleCode.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. Please keep the scope focused and explain the
+        problem, not only the solution. Check the
+        [roadmap constraints](https://github.com/saeedkohansal/TeleCode/blob/main/CONTRIBUTING.md#project-conventions)
+        first: TeleCode stays a single-workflow bridge with no webhook, database or
+        MCP server.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checks
+      options:
+        - label: I searched existing issues and discussions for this idea.
+          required: true
+        - label: This request fits the project's single-workflow design.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is difficult or impossible today?
+      placeholder: "When I ..., I cannot ... because ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like, including a command or message example.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Telegram commands and messages
+        - OpenCode integration and sessions
+        - Files and attachments
+        - Models and thinking
+        - Workspace and configuration
+        - Web panel
+        - Windows executable and dashboard
+        - Documentation and tests
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, examples from other tools or related issues.
+    validations:
+      required: false

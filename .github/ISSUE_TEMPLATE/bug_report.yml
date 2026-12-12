@@ -1,0 +1,105 @@
+name: Bug report
+description: Report a reproducible problem with TeleCode.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve TeleCode.
+
+        **Do not paste a real bot token, user id, session id, private message, workspace path or any other secret.**
+        Redact logs before posting. Security issues must be reported privately: see [SECURITY.md](https://github.com/saeedkohansal/TeleCode/blob/main/SECURITY.md).
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checks
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: I am running the latest release or the current `main` branch.
+          required: true
+        - label: I removed every secret and private value from this report.
+          required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      options:
+        - Portable executable (TeleCode.exe)
+        - Source checkout (npm start)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: TeleCode version
+      description: Output of `TeleCode.exe --version` or `npm pkg get version`.
+      placeholder: "1.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2 x64"
+    validations:
+      required: true
+
+  - type: input
+    id: opencode
+    attributes:
+      label: OpenCode version
+      description: Output of `opencode --version`.
+      placeholder: "1.x.x"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal sequence that reliably triggers the problem.
+      placeholder: |
+        1. Start TeleCode
+        2. Send ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error message if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Redact tokens, ids, paths and message text.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, configuration details (redacted) or anything else that helps.
+    validations:
+      required: false
