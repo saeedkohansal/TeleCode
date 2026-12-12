@@ -44,7 +44,7 @@
     "stop": "node scripts/stop.js",
     "icon:png": "node scripts/icon.js --png assets/TeleCode-logo.png 1024",
     "build:exe": "node scripts/build-exe.js",
-    "test": "node --test test"
+    "test": "node scripts/test.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
