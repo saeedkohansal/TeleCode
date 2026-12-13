@@ -325,6 +325,8 @@ Build notes:
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full development and release workflow. Run `npm test` before opening a pull request.
 
+Using an AI coding agent? Start with [`AGENTS.md`](AGENTS.md) — the project brief agents load automatically — and follow [Developing with AI agents](CONTRIBUTING.md#developing-with-ai-agents).
+
 ## Troubleshooting
 
 | Symptom | Likely fix |

@@ -45,6 +45,35 @@ npm run build:exe    # dist\TeleCode.exe (Node 26)
 Never commit `.env`, `.state/`, logs, uploads, a bot token or private
 conversation data. Use fake values in tests and screenshots.
 
+## Developing with AI agents
+
+`AGENTS.md` is the project brief for coding agents: architecture, hard rules and
+verification steps. OpenCode loads it automatically; with Claude Code, Cursor,
+Codex or Copilot, point the agent at it (for example "read `AGENTS.md` first")
+or import it as the project rules file.
+
+A safe loop:
+
+1. Read `AGENTS.md` and [`docs/architecture.md`](docs/architecture.md).
+2. Make one focused change on a branch.
+3. Run `npm test`; for UI or executable changes also `npm run build:exe` and
+   smoke-test `dist\TeleCode.exe`.
+4. Review the diff yourself before committing.
+
+A prompt that works well:
+
+```text
+Read AGENTS.md and docs/architecture.md first. Task: <one concrete change>.
+Keep it minimal and follow the project conventions. Run npm test and summarize
+the files you touched and the verification you ran. Never touch .env, .state/,
+build/ or dist/.
+```
+
+Guardrails: agents must never print or commit `BOT_TOKEN`, must keep tests
+offline, and must not change the single-workflow design, authorization or path
+safety rules in `AGENTS.md`. Run parallel agents on separate branches or
+worktrees so their edits cannot collide.
+
 ## Project conventions
 
 - **Runtime code has no production dependencies.** Use the Node.js standard

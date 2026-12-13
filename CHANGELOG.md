@@ -9,7 +9,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
-- Nothing yet.
+- Contributing guide now explains how to develop TeleCode with AI coding
+  agents using `AGENTS.md`.
 
 ## [1.2.1] — 2026-12-13
 
