@@ -577,7 +577,7 @@ const HTML = `<!doctype html>
       </section>
     </form>
 
-    <p class="setup-note">Requires OpenCode installed and signed in on this PC. Windows executable · local only.</p>
+    <p class="setup-note">Requires OpenCode installed on this PC. The free tier is enough, no sign-in needed. Windows executable · local only.</p>
   </main>
 
   <section class="success" id="successView">

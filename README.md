@@ -98,7 +98,7 @@ All screenshots use staged demo data. See [`assets/screenshots/README.md`](asset
 ## Requirements
 
 - **Windows 10 or 11 (x64)** for the portable executable
-- [OpenCode](https://opencode.ai) installed and signed in (`opencode --version`)
+- [OpenCode](https://opencode.ai) installed (`opencode --version`). The free tier is enough: no account or sign-in is required.
 - A bot created with [@BotFather](https://t.me/BotFather)
 - **Node.js 20.12+** only when running or building from source
 
