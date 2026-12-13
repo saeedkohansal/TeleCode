@@ -107,43 +107,14 @@ function Set-DarkButton($button, [bool]$primary = $false) {
   $button.Cursor = [System.Windows.Forms.Cursors]::Hand
 }
 
-# WinForms draws a near-black check mark on a dark background, so the checked
-# state disappears. Paint a high-contrast accent box ourselves.
+# WinForms draws a near-black check mark on a dark background with the Flat
+# style, and the Flat glyph also leaves a light 1px edge before the label.
+# The standard themed checkbox paints a white box with a visible check, a
+# native gap before the text and no stray border, so let Windows draw it.
 function Add-DarkCheckBox($checkbox) {
-  $checkbox.FlatStyle = 'Flat'
+  $checkbox.FlatStyle = 'Standard'
   $checkbox.BackColor = [System.Drawing.Color]::Transparent
   $checkbox.ForeColor = $script:text
-  $checkbox.Add_Paint({
-    param($sender, $e)
-    $g = $e.Graphics
-    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-    $size = 14
-    $box = New-Object System.Drawing.Rectangle(1, [int](($sender.Height - $size) / 2), $size, $size)
-    if ($sender.Checked) {
-      $fill = New-Object System.Drawing.SolidBrush($script:accent)
-      $g.FillRectangle($fill, $box)
-      $fill.Dispose()
-      $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 2)
-      $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
-      $pen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-      $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
-      $points = [System.Drawing.PointF[]]@(
-        (New-Object System.Drawing.PointF(($box.Left + 3.2), ($box.Top + 7.4))),
-        (New-Object System.Drawing.PointF(($box.Left + 6.0), ($box.Top + 10.2))),
-        (New-Object System.Drawing.PointF(($box.Left + 10.9), ($box.Top + 4.6)))
-      )
-      $g.DrawLines($pen, $points)
-      $pen.Dispose()
-    } else {
-      $fill = New-Object System.Drawing.SolidBrush($script:input)
-      $g.FillRectangle($fill, $box)
-      $fill.Dispose()
-      $pen = New-Object System.Drawing.Pen($script:border, 1)
-      $g.DrawRectangle($pen, $box)
-      $pen.Dispose()
-    }
-  })
-  $checkbox.Add_CheckedChanged({ $this.Invalidate() })
   return $checkbox
 }
 
