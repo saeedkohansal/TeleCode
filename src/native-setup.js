@@ -45,7 +45,7 @@ public class TeleCodeCheckBox : CheckBox {
   public Color BoxBorder = Color.FromArgb(42, 57, 76);
   public Color CheckFill = Color.FromArgb(47, 129, 247);
   public Color CheckMark = Color.White;
-  public int Gap = 6;
+  public int Gap = 1;
   public TeleCodeCheckBox() {
     SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
   }
@@ -76,7 +76,6 @@ public class TeleCodeCheckBox : CheckBox {
     }
     Rectangle textRect = new Rectangle(box.Right + Gap, 0, Math.Max(0, Width - box.Right - Gap), Height);
     TextRenderer.DrawText(g, Text, Font, textRect, Enabled ? ForeColor : SystemColors.GrayText, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
-    if (Focused) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(textRect, -1, -1), ForeColor, back);
   }
 }
 "@ -ReferencedAssemblies @(
@@ -170,7 +169,7 @@ function Add-DarkCheckBox($checkbox) {
   $checkbox.BoxBorder = $script:border
   $checkbox.CheckFill = $script:accent
   $checkbox.CheckMark = [System.Drawing.Color]::White
-  $checkbox.Gap = 6
+  $checkbox.Gap = 1
   return $checkbox
 }
 
