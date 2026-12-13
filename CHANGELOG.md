@@ -7,11 +7,22 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- Nothing yet.
+
+## [1.2.1] — 2026-12-13
+
 ### Fixed
 
 - Setup dialog checkboxes now show a white unchecked box, a compact gap before
   the label, no stray light edge on the left, a white check on the accent box
   when enabled, and no dotted focus outline.
+
+### Changed
+
+- Requirements no longer imply that OpenCode must be signed in. The free tier
+  is enough to use TeleCode.
 
 ## [1.2.0] — 2026-12-13
 
@@ -65,5 +76,6 @@ The first public release of TeleCode.
 - The web panel requires a token for non-loopback hosts.
 - Clear-chat requires POST plus a custom header.
 
-[Unreleased]: https://github.com/saeedkohansal/TeleCode/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/saeedkohansal/TeleCode/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/saeedkohansal/TeleCode/releases/tag/v1.2.1
 [1.2.0]: https://github.com/saeedkohansal/TeleCode/releases/tag/v1.2.0

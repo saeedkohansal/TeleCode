@@ -1,6 +1,6 @@
 {
   "name": "telecode",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "TeleCode is a portable Telegram to OpenCode bridge for Windows. Control the OpenCode CLI from a private Telegram chat with live progress, persistent sessions, file transfer, model and thinking control, and a local dashboard.",
