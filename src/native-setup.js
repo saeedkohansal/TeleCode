@@ -32,6 +32,57 @@ public static class TeleCodeWindow {
   [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 }
 "@
+# WinForms paints a checkbox glyph after the Paint event, so recoloring one is
+# unreliable. This control draws the box, the check mark and the label itself,
+# which keeps the white box, the gap before the text and the accent check.
+Add-Type -TypeDefinition @"
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Windows.Forms;
+public class TeleCodeCheckBox : CheckBox {
+  public Color BoxFill = Color.White;
+  public Color BoxBorder = Color.FromArgb(42, 57, 76);
+  public Color CheckFill = Color.FromArgb(47, 129, 247);
+  public Color CheckMark = Color.White;
+  public int Gap = 6;
+  public TeleCodeCheckBox() {
+    SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
+  }
+  protected override void OnPaint(PaintEventArgs e) {
+    Graphics g = e.Graphics;
+    Color back = Parent != null ? Parent.BackColor : BackColor;
+    g.SmoothingMode = SmoothingMode.None;
+    using (SolidBrush bg = new SolidBrush(back)) g.FillRectangle(bg, ClientRectangle);
+    int size = 15;
+    int top = (Height - size) / 2;
+    Rectangle box = new Rectangle(0, top, size, size);
+    using (SolidBrush fill = new SolidBrush(Checked ? CheckFill : BoxFill)) g.FillRectangle(fill, box);
+    if (!Checked) {
+      using (Pen border = new Pen(BoxBorder)) g.DrawRectangle(border, box.X, box.Y, box.Width - 1, box.Height - 1);
+    }
+    if (Checked) {
+      g.SmoothingMode = SmoothingMode.AntiAlias;
+      using (Pen mark = new Pen(CheckMark, 2f)) {
+        mark.StartCap = LineCap.Round;
+        mark.EndCap = LineCap.Round;
+        mark.LineJoin = LineJoin.Round;
+        g.DrawLines(mark, new PointF[] {
+          new PointF(box.Left + 3.2f, box.Top + 7.6f),
+          new PointF(box.Left + 6.2f, box.Top + 10.8f),
+          new PointF(box.Left + 11.6f, box.Top + 4.6f)
+        });
+      }
+    }
+    Rectangle textRect = new Rectangle(box.Right + Gap, 0, Math.Max(0, Width - box.Right - Gap), Height);
+    TextRenderer.DrawText(g, Text, Font, textRect, Enabled ? ForeColor : SystemColors.GrayText, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+    if (Focused) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(textRect, -1, -1), ForeColor, back);
+  }
+}
+"@ -ReferencedAssemblies @(
+  [System.Windows.Forms.Form].Assembly.Location,
+  [System.Drawing.Bitmap].Assembly.Location
+)
 [System.Windows.Forms.Application]::EnableVisualStyles()
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
@@ -112,9 +163,14 @@ function Set-DarkButton($button, [bool]$primary = $false) {
 # The standard themed checkbox paints a white box with a visible check, a
 # native gap before the text and no stray border, so let Windows draw it.
 function Add-DarkCheckBox($checkbox) {
-  $checkbox.FlatStyle = 'Standard'
+  $checkbox.FlatStyle = 'Flat'
   $checkbox.BackColor = [System.Drawing.Color]::Transparent
   $checkbox.ForeColor = $script:text
+  $checkbox.BoxFill = [System.Drawing.Color]::White
+  $checkbox.BoxBorder = $script:border
+  $checkbox.CheckFill = $script:accent
+  $checkbox.CheckMark = [System.Drawing.Color]::White
+  $checkbox.Gap = 6
   return $checkbox
 }
 
@@ -150,7 +206,7 @@ Set-DarkControl $tokenBox
 $tokenBox.BorderStyle = 'FixedSingle'
 $form.Controls.Add($tokenBox)
 
-$showToken = New-Object System.Windows.Forms.CheckBox
+$showToken = New-Object TeleCodeCheckBox
 $showToken.Text = 'Show'
 $showToken.Location = New-Object System.Drawing.Point(502, 100)
 $showToken.Size = New-Object System.Drawing.Size(70, 22)
@@ -191,7 +247,7 @@ $browse.Size = New-Object System.Drawing.Size(90, 26)
 Set-DarkButton $browse
 $form.Controls.Add($browse)
 
-$autoApprove = New-Object System.Windows.Forms.CheckBox
+$autoApprove = New-Object TeleCodeCheckBox
 $autoApprove.Text = 'Auto-approve tools (recommended for remote use)'
 $autoApprove.Location = New-Object System.Drawing.Point(20, 264)
 $autoApprove.Size = New-Object System.Drawing.Size(400, 22)

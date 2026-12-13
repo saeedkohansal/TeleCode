@@ -10,7 +10,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Fixed
 
 - Setup dialog checkboxes now show a white unchecked box, a clear gap before
-  the label, and no stray light edge on the left.
+  the label, no stray light edge on the left, and a white check on the accent
+  box when enabled.
 
 ## [1.2.0] — 2026-12-13
 
